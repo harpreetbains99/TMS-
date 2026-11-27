@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>TrafficVision | Traffic Monitoring</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-mark"><i data-lucide="route"></i></span>
+        <span><b>Traffic<span>Vision</span></b><small>INTELLIGENCE PLATFORM</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav">
+        <a class="nav-item active" href="#overview"><i data-lucide="layout-dashboard"></i> Overview</a>
+        <a class="nav-item" href="#live-map"><i data-lucide="map"></i> Live traffic map <span class="nav-dot"></span></a>
+        <a class="nav-item" href="#cameras"><i data-lucide="cctv"></i> Camera feeds</a>
+        <a class="nav-item" href="#incidents"><i data-lucide="siren"></i> Incidents <em id="sideIncidentCount">3</em></a>
+        <a class="nav-item" href="#analytics"><i data-lucide="chart-no-axes-combined"></i> Analytics</a>
+      </nav>
+      <div class="side-label management-label">MANAGEMENT</div>
+      <nav class="nav">
+        <a class="nav-item" href="#roads"><i data-lucide="signpost"></i> Road network</a>
+        <a class="nav-item" href="#settings"><i data-lucide="settings-2"></i> Settings</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="system-card">
+          <div class="system-top"><span class="pulse"></span> All systems operational</div>
+          <p>Network status is healthy. All monitoring services are running.</p>
+          <div class="system-meter"><span></span></div>
+          <small>System uptime <b>99.98%</b></small>
+        </div>
+        <div class="profile">
+          <div class="avatar">AD</div>
+          <div><b>Admin User</b><small>Traffic Control Center</small></div>
+          <i data-lucide="chevron-down"></i>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu"><i data-lucide="menu"></i></button>
+        <div class="breadcrumb">Workspace <i data-lucide="chevron-right"></i> <b>Overview</b></div>
+        <div class="top-actions">
+          <div class="live-indicator"><span></span> LIVE MONITORING</div>
+          <button class="icon-btn notification-btn" id="notificationBtn" aria-label="Notifications"><i data-lucide="bell"></i><span></span></button>
+          <div class="date-time"><b id="clock">--:--:--</b><small id="dateLabel">Loading date</small></div>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div><div class="eyebrow">TRAFFIC CONTROL CENTER <span>•</span> CITYWIDE NETWORK</div><h1>Good evening, Admin <span>✦</span></h1><p>Here's what's happening across your road network right now.</p></div>
+        <div class="heading-actions">
+          <button class="btn btn-light" id="exportBtn"><i data-lucide="download"></i> Export report</button>
+          <button class="btn btn-primary" id="refreshBtn"><i data-lucide="refresh-cw"></i> Refresh data</button>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Traffic summary">
+        <article class="stat-card"><div class="stat-head"><span>Total vehicles</span><span class="stat-icon blue"><i data-lucide="car-front"></i></span></div><div class="stat-value" id="vehicleCount">24,891</div><div class="stat-foot"><span class="trend up"><i data-lucide="trending-up"></i> 8.2%</span><span>vs. previous hour</span><div class="sparkline blue-line"><i></i></div></div></article>
+        <article class="stat-card"><div class="stat-head"><span>Average speed</span><span class="stat-icon green"><i data-lucide="gauge"></i></span></div><div class="stat-value"><span id="avgSpeed">42</span><small> km/h</small></div><div class="stat-foot"><span class="trend up"><i data-lucide="trending-up"></i> 3.1%</span><span>vs. previous hour</span><div class="sparkline green-line"><i></i></div></div></article>
+        <article class="stat-card"><div class="stat-head"><span>Active incidents</span><span class="stat-icon orange"><i data-lucide="alert-triangle"></i></span></div><div class="stat-value" id="incidentCount">03</div><div class="stat-foot"><span class="trend down"><i data-lucide="trending-down"></i> 2 resolved</span><span>in the last hour</span><div class="sparkline orange-line"><i></i></div></div></article>
+        <article class="stat-card"><div class="stat-head"><span>Network efficiency</span><span class="stat-icon purple"><i data-lucide="activity"></i></span></div><div class="stat-value">87<small>%</small></div><div class="stat-foot"><span class="trend up"><i data-lucide="trending-up"></i> 5.4%</span><span>vs. previous hour</span><div class="sparkline purple-line"><i></i></div></div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel map-panel" id="live-map">
+          <div class="panel-header"><div><h2>Live traffic map</h2><p>Real-time congestion across monitored zones</p></div><button class="more-btn" title="Map options"><i data-lucide="more-horizontal"></i></button></div>
+          <div class="map-toolbar"><div class="map-tabs"><button class="map-tab active" data-layer="traffic">Traffic flow</button><button class="map-tab" data-layer="incidents">Incidents</button><button class="map-tab" data-layer="cameras">Cameras</button></div><div class="map-zoom"><button id="zoomOut">−</button><button id="zoomIn">+</button></div></div>
+          <div class="map-canvas" id="mapCanvas">
+            <div class="map-grid"></div><div class="waterway"></div>
+            <div class="park park-one"><span>CENTRAL PARK</span></div><div class="park park-two"></div>
+            <svg class="roads" viewBox="0 0 800 440" preserveAspectRatio="none" aria-label="Illustrative city road map">
+              <g class="minor-roads"><path d="M0 75 L800 75 M0 145 L800 145 M0 220 L800 220 M0 300 L800 300 M0 375 L800 375 M90 0 L90 440 M190 0 L190 440 M300 0 L300 440 M410 0 L410 440 M520 0 L520 440 M630 0 L630 440 M730 0 L730 440"/></g>
+              <g class="major-roads"><path d="M0 255 C170 220 250 280 390 235 S640 190 800 225"/><path d="M350 0 C330 100 390 160 410 220 S455 340 430 440"/><path d="M0 115 C180 145 260 105 420 125 S650 155 800 105"/></g>
+              <g class="road-lines"><path d="M0 255 C170 220 250 280 390 235 S640 190 800 225"/><path d="M350 0 C330 100 390 160 410 220 S455 340 430 440"/><path d="M0 115 C180 145 260 105 420 125 S650 155 800 105"/></g>
+            </svg>
+            <div class="map-label label-north">NORTH DISTRICT</div><div class="map-label label-center">CENTRAL BUSINESS DISTRICT</div><div class="map-label label-south">SOUTH DISTRICT</div>
+            <button class="map-marker marker-a" data-title="Central Avenue" data-status="Heavy congestion" data-speed="12 km/h"><span></span></button>
+            <button class="map-marker marker-b" data-title="Riverside Junction" data-status="Moderate traffic" data-speed="28 km/h"><span></span></button>
+            <button class="map-marker marker-c" data-title="Market Street" data-status="Clear road" data-speed="56 km/h"><span></span></button>
+            <button class="map-marker marker-d" data-title="Airport Road" data-status="Heavy congestion" data-speed="9 km/h"><span></span></button>
+            <div class="map-tooltip" id="mapTooltip"></div>
+            <div class="map-legend"><b>TRAFFIC DENSITY</b><span><i class="legend-green"></i> Low</span><span><i class="legend-yellow"></i> Moderate</span><span><i class="legend-red"></i> High</span></div>
+            <div class="map-attribution">Illustrative monitoring map · Demo data</div>
+          </div>
+          <div class="map-summary"><div><span class="summary-dot green-dot"></span><b>12</b><small>Clear roads</small></div><div><span class="summary-dot yellow-dot"></span><b>08</b><small>Moderate</small></div><div><span class="summary-dot red-dot"></span><b>04</b><small>Congested</small></div><div class="map-updated"><i data-lucide="radio"></i> Updated just now</div></div>
+        </article>
+
+        <article class="panel flow-panel" id="analytics">
+          <div class="panel-header"><div><h2>Traffic flow</h2><p>Vehicle volume throughout the day</p></div><select id="chartRange" class="select-control"><option value="today">Today</option><option value="week">This week</option></select></div>
+          <div class="chart-summary"><div><strong id="chartTotal">18,420</strong><small>Vehicles today</small></div><span class="trend up"><i data-lucide="trending-up"></i> 12.6%</span></div>
+          <div class="chart-wrap"><div class="y-labels"><span>5k</span><span>4k</span><span>3k</span><span>2k</span><span>1k</span><span>0</span></div><div class="chart-area"><div class="chart-gridlines"><i></i><i></i><i></i><i></i><i></i><i></i></div><svg id="trafficChart" viewBox="0 0 500 190" preserveAspectRatio="none"><defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#4c83f5" stop-opacity=".25"/><stop offset="100%" stop-color="#4c83f5" stop-opacity="0"/></linearGradient></defs><path id="chartArea" d="" fill="url(#areaFill)"/><path id="chartLine" d="" fill="none" stroke="#5689f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="x-labels"><span>06 AM</span><span>08 AM</span><span>10 AM</span><span>12 PM</span><span>02 PM</span><span>04 PM</span><span>06 PM</span></div></div></div>
+          <div class="peak-note"><span><i data-lucide="clock-3"></i> Peak traffic time</span><b>08:00 AM – 09:00 AM</b></div>
+        </article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel incidents-panel" id="incidents">
+          <div class="panel-header"><div><h2>Recent incidents</h2><p>Events requiring attention</p></div><a class="text-link" href="#incidents">View all <i data-lucide="arrow-up-right"></i></a></div>
+          <div class="incident-list" id="incidentList">
+            <div class="incident-row"><span class="incident-icon red-bg"><i data-lucide="car-front"></i></span><div class="incident-info"><b>Vehicle collision</b><small>Central Avenue · 2 min ago</small></div><span class="severity high">High</span><button class="row-more" aria-label="Incident details">•••</button></div>
+            <div class="incident-row"><span class="incident-icon yellow-bg"><i data-lucide="traffic-cone"></i></span><div class="incident-info"><b>Road maintenance</b><small>Riverside Junction · 18 min ago</small></div><span class="severity medium">Medium</span><button class="row-more" aria-label="Incident details">•••</button></div>
+            <div class="incident-row"><span class="incident-icon orange-bg"><i data-lucide="alert-circle"></i></span><div class="incident-info"><b>Signal malfunction</b><small>Market Street · 34 min ago</small></div><span class="severity high">High</span><button class="row-more" aria-label="Incident details">•••</button></div>
+          </div>
+        </article>
+        <article class="panel cameras-panel" id="cameras">
+          <div class="panel-header"><div><h2>Camera overview</h2><p>Connected surveillance points</p></div><a class="text-link" href="#cameras">All cameras <i data-lucide="arrow-up-right"></i></a></div>
+          <div class="camera-grid">
+            <div class="camera-card"><div class="camera-visual cam-one"><span class="cam-live"><i></i> LIVE</span><span class="cam-id">CAM-001</span><div class="fake-road"><i></i><i></i><i></i></div></div><div class="camera-meta"><b>Central Avenue</b><span class="camera-online"><i></i> Online</span></div></div>
+            <div class="camera-card"><div class="camera-visual cam-two"><span class="cam-live"><i></i> LIVE</span><span class="cam-id">CAM-014</span><div class="fake-road road-two"><i></i><i></i></div></div><div class="camera-meta"><b>North Highway</b><span class="camera-online"><i></i> Online</span></div></div>
+          </div>
+        </article>
+      </section>
+      <footer class="footer"><span>© 2026 TrafficVision Monitoring System</span><span>Frontend demo · Data is simulated</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>'''
+
+css = r'''@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#172235;--muted:#8994a6;--line:#edf0f5;--blue:#477cf2;--navy:#0d1729;--green:#22b783;--red:#ef6262;--yellow:#eab54d;--shadow:0 5px 22px rgba(24,42,73,.045)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:13px}.app-shell{min-height:100vh}.sidebar{width:250px;background:var(--navy);color:#c3ccda;position:fixed;inset:0 auto 0 0;padding:27px 17px 18px;display:flex;flex-direction:column;z-index:10}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 36px;color:#fff;text-decoration:none}.brand-mark{width:37px;height:37px;border-radius:11px;background:#477cf2;display:grid;place-items:center;color:white}.brand-mark svg{width:21px}.brand b{display:block;font:800 18px Manrope,sans-serif;letter-spacing:-.6px}.brand b span{color:#72a0ff}.brand small{font-size:8px;letter-spacing:1.35px;color:#74829a;font-weight:700}.side-label{font-size:9px;letter-spacing:1.4px;font-weight:700;color:#67758c;padding:0 13px 12px}.nav{display:grid;gap:5px}.nav-item{height:43px;display:flex;align-items:center;gap:13px;padding:0 13px;border-radius:8px;color:#9eabc0;text-decoration:none;font-size:12px;font-weight:500;transition:.2s}.nav-item svg{width:17px;height:17px;stroke-width:1.8}.nav-item:hover,.nav-item.active{background:#1b2b47;color:#fff}.nav-item.active{box-shadow:inset 3px 0 #6090ff}.nav-item em{font-style:normal;margin-left:auto;background:#e65d63;color:white;border-radius:10px;padding:2px 7px;font-size:9px}.nav-dot{width:6px;height:6px;background:#24c18a;border-radius:50%;margin-left:auto}.management-label{margin-top:32px}.sidebar-bottom{margin-top:auto}.system-card{background:#14233
+</body>
+</html>
