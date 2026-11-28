@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# YOLO weights + runtime data
+*.pt
+*.db
+uploads/
+
+# Node / VS Code extension leftovers
+node_modules/
+out/
+.vscode-test/
+
+# OS / editor
+.DS_Store
+Thumbs.db

@@ -1,0 +1,4 @@
+Flask>=3.0,<4.0
+flask-cors>=4.0
+# Full YOLO backend deps live in backend/requirements.txt
+# (ultralytics, opencv-python, numpy)
